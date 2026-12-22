@@ -60,6 +60,17 @@ After deployment, add the Pages URL to Supabase Authentication → URL Configura
 - Test sign-up and sign-in only after configuring Supabase.
 - Confirm Row Level Security using two separate student accounts before storing real student data.
 
+## Additional MVP features (browser preview)
+
+- Practice examination centre with five-question assessments and automatic scoring.
+- Consolidated grades view for course progress, quiz scores and practice examinations.
+- Curated learning resources directory linking to OpenStax, Khan Academy, MIT OpenCourseWare, PhET, NASA Science, Project Gutenberg and Our World in Data.
+- Student profile and learning-goal editor.
+- Internal certificate print view when all course lessons are completed and the course quiz score is at least 67%.
+- Local administration workspace to add/remove custom courses and save/delete announcements in the current browser.
+
+All additional preview features use browser-local storage. Custom course and announcement changes are not published to other students. The local administration workspace is not access-controlled and must not be used for real student management or public publishing.
+
 ## Current limitations
 
 - Preview-mode data is local to one browser and is not an account or secure database.
