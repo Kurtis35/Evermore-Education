@@ -139,10 +139,15 @@ create policy "published modules readable" on public.modules for select using (e
 create policy "published lessons readable" on public.lessons for select using (exists(select 1 from public.modules m join public.courses c on c.id=m.course_id where m.id=module_id and c.published) or public.is_staff());
 create policy "student reads own enrolments" on public.enrollments for select using (student_id=auth.uid() or public.is_staff());
 create policy "student enrols self" on public.enrollments for insert with check (student_id=auth.uid());
-create policy "student progress own" on public.lesson_progress for all using (student_id=auth.uid() or public.is_staff()) with check (student_id=auth.uid() or public.is_staff());
+create policy "student reads own progress" on public.lesson_progress for select using (student_id=auth.uid() or public.is_staff());
+create policy "student records own progress" on public.lesson_progress for insert with check (student_id=auth.uid());
+create policy "staff manages progress" on public.lesson_progress for update using (public.is_staff()) with check (public.is_staff());
 create policy "published assignments readable" on public.assignments for select using (published or public.is_staff());
-create policy "student submission own" on public.submissions for all using (student_id=auth.uid() or public.is_staff()) with check (student_id=auth.uid() or public.is_staff());
-create policy "student quiz attempts own" on public.quiz_attempts for all using (student_id=auth.uid() or public.is_staff()) with check (student_id=auth.uid() or public.is_staff());
+create policy "student reads own submissions" on public.submissions for select using (student_id=auth.uid() or public.is_staff());
+create policy "student submits own work" on public.submissions for insert with check (student_id=auth.uid());
+create policy "staff grades submissions" on public.submissions for update using (public.is_staff()) with check (public.is_staff());
+create policy "student reads own quiz attempts" on public.quiz_attempts for select using (student_id=auth.uid() or public.is_staff());
+create policy "student creates own quiz attempts" on public.quiz_attempts for insert with check (student_id=auth.uid());
 create policy "published timetable readable" on public.timetable_sessions for select using (published or public.is_staff());
 create policy "staff manage timetable" on public.timetable_sessions for all using (public.is_staff()) with check (public.is_staff());
 create policy "published announcements readable" on public.announcements for select using (published or public.is_staff());
