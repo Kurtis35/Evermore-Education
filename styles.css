@@ -435,3 +435,101 @@ a,button{transition:background-color .18s ease,color .18s ease,border-color .18s
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* EVERMORE — institutional design system / December 2026 */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+:root{--navy:#14263e;--navy2:#203b5b;--ink:#1a2a3d;--muted:#657487;--paper:#f5f4f0;--white:#fff;--line:#e4e1d8;--gold:#c7a979;--gold-light:#f0e9dc;--green:#477b68;--shadow:0 14px 40px rgba(20,38,62,.07);--shadow-hover:0 24px 60px rgba(20,38,62,.14)}
+*{box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased}
+.app-shell{background:var(--paper)}
+.sidebar{width:264px;background:#102139;padding:28px 18px 20px;border-right:1px solid #ffffff12;box-shadow:none}
+.brand{padding:0 10px 42px;gap:13px}.brand-mark{width:43px;height:43px;border-radius:2px;background:#c9ae80;color:#13243b;font:600 28px 'Playfair Display',serif;box-shadow:none}
+.brand b{font-size:11px;letter-spacing:2.8px}.brand small{font-size:8px;letter-spacing:3px;color:#9caaba}
+.side-label{font-size:8px;letter-spacing:2px;color:#8d9bad;padding-left:12px}
+.side-nav{gap:3px}.side-nav a{padding:11px 12px;min-height:43px;border-radius:3px;color:#b6c2d0;font-size:11px;letter-spacing:.1px;gap:13px}
+.side-nav a span{font-size:15px;color:#9eacbd;width:17px;text-align:center}.side-nav a:hover{background:#ffffff0c;color:#fff}
+.side-nav a.active{background:#ffffff12;color:#fff;box-shadow:inset 2px 0 #d0b486}.side-nav a.active span{color:#d0b486}
+.side-label-spaced{margin-top:30px}.sidebar-bottom{border-top:1px solid #ffffff18;margin-top:20px}.sidebar-note{font-size:9px;color:#aab7c7}.mini-profile{padding:14px 8px 0}.avatar{background:#d0b486;color:#13243b}
+.main-column{margin-left:264px;min-width:0}.topbar{height:68px;padding:0 clamp(24px,4vw,58px);background:#fbfaf7;border-bottom:1px solid #e8e5dd}
+.breadcrumb{font-size:10px;letter-spacing:.3px;color:#7b8795}.breadcrumb b{color:#26384d}.mode-pill{font-size:8px;letter-spacing:1.2px;border-radius:2px;background:#f0ece3;color:#806b4d;padding:8px 10px}
+main{width:100%;max-width:1680px;padding:clamp(26px,4vw,62px) clamp(25px,4.2vw,68px) 76px}
+.footer{background:#fbfaf7;border-top:1px solid #e8e5dd;padding:19px clamp(25px,4.2vw,68px);font-size:9px;color:#7a8795}
+h1,h2,h3,h4{letter-spacing:-.035em}
+.page-heading{border-bottom:1px solid #dedbd2;padding-bottom:25px;margin:0 0 34px}
+.page-heading .eyebrow,.eyebrow{font-size:8px;letter-spacing:2px;font-weight:700;color:#9b8057}
+.page-heading h1{font:500 clamp(36px,4vw,54px)/1.06 'Playfair Display',serif;letter-spacing:-1.1px;color:#172a42;margin:12px 0}
+.page-heading p{font-size:12px;line-height:1.85;color:#697789;max-width:720px}
+.section{margin-top:48px}.section-head h2{font:500 clamp(26px,3vw,36px)/1.15 'Playfair Display',serif;color:#192c43}.section-head p{font-size:11px;color:#738091}
+.grid-3,.grid-2{gap:18px}
+.panel,.stat-card,.faculty-card,.course-card,.module,.course-detail,.lesson-content,.table-wrap{border-radius:3px;border:1px solid #e5e1d8;box-shadow:0 3px 14px #14263e08;background:#fff}
+.panel{padding:24px}.panel h3{font:600 19px 'Playfair Display',serif;color:#1a2b40}
+.stat-card{padding:22px}.stat-value{font:500 36px 'Playfair Display',serif;color:#172c46}.stat-label{font-size:8px;letter-spacing:1.3px;color:#8d795a}
+.btn{border-radius:2px;min-height:42px;padding:11px 17px;font-size:10px;letter-spacing:.25px;font-weight:700}
+.btn-primary{background:#172d48;color:white}.btn-primary:hover{background:#294361}.btn-gold{background:#d4bd96;color:#172a42}.btn-outline{background:transparent;border:1px solid #cfcac0;color:#293b50}.btn-outline:hover{border-color:#a98b5d;background:#f7f3eb}
+.search-input,.select-input,.form-label input,.form-label textarea,.form-label select{border:1px solid #dedbd3;border-radius:2px;background:#fff;padding:13px 14px;font:12px 'DM Sans',sans-serif}
+.course-card{overflow:hidden;transition:transform .22s,box-shadow .22s,border-color .22s}.course-card:hover,.faculty-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#cdbb9d}
+.course-band{height:3px;background:#c4a777}.course-body{padding:23px}.course-tag{font-size:8px;letter-spacing:1.25px;text-transform:uppercase;color:#92784f;font-weight:700}
+.course-card h3{font:600 20px/1.25 'Playfair Display',serif;margin:12px 0 9px;color:#1b2d43}.course-card p{font-size:11px;line-height:1.8;color:#718092}
+.course-meta{font-size:9px;color:#8a95a2;border-top:1px solid #eeece6;padding-top:13px;margin-top:17px}
+.progress-track{height:5px;border-radius:0;background:#eceae4}.progress-fill{background:#6a907d}
+.faculty-card{padding:23px;min-height:205px;color:inherit;transition:transform .22s,box-shadow .22s}.faculty-icon{width:42px;height:42px;border-radius:2px;background:#f0ece3;color:#8e744e;font-size:20px}
+.faculty-card h3{font:600 20px/1.25 'Playfair Display',serif;color:#1b2d43;margin:0 0 9px}.faculty-card p{font-size:11px;line-height:1.8;color:#718092}.faculty-meta{font-size:8px;letter-spacing:1px;color:#967c54;border-top:1px solid #eeece6;padding-top:14px;margin-top:19px}
+.page-heading+.notice{margin-top:22px}.notice,.advisory{border-radius:2px;line-height:1.8;padding:17px 19px}
+.course-detail{padding:clamp(24px,4vw,44px);margin-bottom:24px}.course-detail h1{font:500 clamp(34px,4vw,48px) 'Playfair Display',serif}
+.module{margin-bottom:13px}.module-head{background:#faf9f6;padding:18px 20px}.module-head h3{font:600 18px 'Playfair Display',serif}
+.lesson-content{padding:clamp(25px,4vw,52px);max-width:920px}.lesson-content h1{font:500 clamp(33px,4vw,48px) 'Playfair Display',serif}.lesson-content h2{font:600 25px 'Playfair Display',serif}.lesson-content p,.lesson-content li{font-size:13px;line-height:1.95;color:#526174}
+.callout{background:#f4f0e8;border-left:2px solid #c6a777;border-radius:0;padding:18px 20px;line-height:1.8}
+.tabs button{border-radius:2px}.quiz-option{border-radius:2px}
+a,button{transition:color .18s,background .18s,border-color .18s,transform .18s,box-shadow .18s}
+:focus-visible{outline:2px solid #b89460!important;outline-offset:3px}
+.ever-hero{position:relative;isolation:isolate;overflow:hidden;min-height:570px;background:#132640;color:white;display:grid;grid-template-columns:minmax(0,1fr) 230px;align-items:stretch;margin-bottom:0;box-shadow:0 22px 60px #10213920}
+.ever-hero-image{position:absolute;inset:0;z-index:-2;background-image:linear-gradient(90deg,#102139 0%,#102139f2 42%,#1021399c 73%,#10213975 100%),url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1800&q=85');background-size:cover;background-position:center 48%;transform:scale(1.01)}
+.ever-hero-content{padding:clamp(38px,6vw,82px);max-width:850px;display:flex;flex-direction:column;justify-content:center}
+.ever-overline{display:flex;align-items:center;gap:10px;font-size:8px;letter-spacing:2px;color:#e2c99d;font-weight:700}.ever-overline-muted{color:#b1bdca;font-weight:500}
+.ever-rule{width:27px;height:1px;background:#d1b585}
+.ever-hero h1{font:500 clamp(52px,6.5vw,88px)/.99 'Playfair Display',serif;letter-spacing:-2.5px;margin:31px 0 22px;color:#fff}.ever-hero h1 em{color:#dfc79d;font-weight:500}
+.ever-hero-lede{max-width:535px;font-size:13px;line-height:2;color:#d1d9e2}
+.ever-hero-actions{display:flex;align-items:center;gap:27px;margin-top:30px}.ever-button{display:inline-flex;align-items:center;gap:28px;padding:16px 20px;background:#d3bb91;color:#182a40;font-size:10px;font-weight:700;text-decoration:none}.ever-button:hover{background:#ead5ae;transform:translateY(-2px)}
+.ever-text-link{font-size:10px;font-weight:700;color:#243950;white-space:nowrap}.ever-hero .ever-text-link{color:#f4f0e8}.ever-text-link span{color:#c5a777;margin-left:7px}
+.ever-hero-foot{display:flex;gap:35px;margin-top:58px;padding-top:17px;border-top:1px solid #ffffff30;color:#c3ccd6;font-size:8px;letter-spacing:1.5px}
+.ever-hero-side{border-left:1px solid #ffffff26;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:35px 20px;color:#e0c79b}
+.ever-side-index,.ever-side-caption{font-size:7px;letter-spacing:2px;line-height:1.9;text-align:center}.ever-side-mark{font:500 110px 'Playfair Display',serif;color:#e0c79b;border:1px solid #dfc79b66;border-radius:50%;width:145px;height:145px;display:grid;place-items:center;box-shadow:0 0 0 15px #ffffff08}
+.ever-intro{display:grid;grid-template-columns:1fr .8fr;gap:60px;align-items:end;padding:57px 0 38px;border-bottom:1px solid #dedbd2}
+.ever-intro h2{font:500 clamp(30px,3.5vw,43px)/1.16 'Playfair Display',serif;margin:12px 0 0;color:#1a2d43}.ever-intro h2 em{color:#9b8057;font-weight:500}
+.ever-intro>p{font-size:12px;line-height:1.95;color:#6b7888;max-width:470px;margin:0 0 4px}
+.ever-stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #dedbd2}
+.ever-stats>div{padding:25px 23px;border-right:1px solid #dedbd2;display:flex;flex-direction:column;gap:4px}.ever-stats>div:first-child{padding-left:0}.ever-stats>div:last-child{border:0}
+.ever-stats strong{font:500 37px 'Playfair Display',serif;color:#1a304a}.ever-stats span{font-size:8px;font-weight:700;letter-spacing:1.2px;color:#8e7651}.ever-stats small{font-size:9px;color:#88929e}
+.ever-section{margin-top:66px}.ever-section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:25px}
+.ever-section-head h2{font:500 clamp(30px,3.5vw,43px)/1.12 'Playfair Display',serif;color:#192d45;margin:12px 0 8px}.ever-section-head h2 em{font-weight:500;color:#9b8057}
+.ever-section-head p{font-size:11px;color:#778392;margin:0;line-height:1.8}.ever-section-head>.ever-text-link{margin-bottom:7px}
+.ever-faculty-grid{gap:13px}.ever-faculty-card{min-height:222px;padding:22px 22px 18px;display:flex;flex-direction:column;text-decoration:none}
+.ever-faculty-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.ever-faculty-number{font-size:8px;letter-spacing:1.4px;color:#a28a66}
+.ever-faculty-card .faculty-icon{margin:0;width:42px;height:42px}.ever-faculty-card h3{font-size:19px;margin-bottom:8px}.ever-faculty-card p{margin:0;flex:1}
+.ever-faculty-card .faculty-meta{display:flex;justify-content:space-between;align-items:center;margin-top:15px}.ever-faculty-card .faculty-meta span{font-size:13px;color:#9b8057}
+.ever-learning{padding:35px;background:#eeece5;margin-top:65px}.ever-learning .ever-section-head{margin-bottom:20px}
+.ever-feature{margin-top:68px;padding:43px clamp(25px,5vw,62px);background:#152a45;color:#fff;display:grid;grid-template-columns:100px 1fr 30px;gap:25px;align-items:center}
+.ever-feature-number{font:italic 19px 'Playfair Display',serif;color:#d3bb91}.ever-feature .eyebrow{color:#d3bb91}.ever-feature h2{font:500 clamp(29px,3.5vw,43px)/1.12 'Playfair Display',serif;margin:12px 0;color:white}.ever-feature h2 em{color:#d9c39c;font-weight:500}.ever-feature p{font-size:11px;color:#c0cad6;line-height:1.8;max-width:560px;margin:0}.ever-feature>a{font-size:25px;color:#d3bb91}
+.ever-course-card .ever-course-action{margin-top:16px}.ever-course-card .btn{display:inline-flex;gap:20px;align-items:center}
+@media(max-width:1100px){.sidebar{width:238px}.main-column{margin-left:238px}.ever-hero{min-height:500px;grid-template-columns:minmax(0,1fr) 170px}.ever-side-mark{width:115px;height:115px;font-size:86px}.ever-hero-content{padding:42px}.ever-intro{gap:35px}}
+@media(max-width:700px){
+ .sidebar{width:min(300px,86vw);padding:24px 18px 18px;transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.75,.25,1);box-shadow:18px 0 55px #08142644}.sidebar.open{transform:translateX(0)}
+ .main-column{margin-left:0}.topbar{height:60px;padding:0 14px}.mobile-menu{display:grid;place-items:center;width:38px;height:38px;border:1px solid #e5e1d8;border-radius:2px}
+ main{padding:19px 15px 42px}.footer{padding:15px;line-height:1.7}
+ .ever-hero{display:block;min-height:0}.ever-hero-image{background-position:58% center}.ever-hero-content{padding:38px 24px 27px}
+ .ever-overline{font-size:7px;letter-spacing:1.2px;flex-wrap:wrap}.ever-hero h1{font-size:53px;letter-spacing:-1.4px;margin:26px 0 16px}
+ .ever-hero-lede{font-size:11px;line-height:1.9}.ever-hero-actions{align-items:flex-start;flex-direction:column;gap:19px;margin-top:23px}
+ .ever-button{width:100%;justify-content:space-between;padding:16px}.ever-hero-foot{margin-top:34px;gap:15px;font-size:7px;letter-spacing:1px}
+ .ever-hero-side{display:none}.ever-intro{grid-template-columns:1fr;gap:15px;padding:35px 0 25px}.ever-intro h2{font-size:32px}.ever-intro>p{font-size:11px}
+ .ever-stats{grid-template-columns:repeat(2,1fr)}.ever-stats>div{padding:16px 12px;border-bottom:1px solid #dedbd2}.ever-stats>div:first-child{padding-left:12px}.ever-stats>div:nth-child(2){border-right:0}.ever-stats>div:nth-child(3),.ever-stats>div:nth-child(4){border-bottom:0}
+ .ever-stats strong{font-size:31px}.ever-stats span{font-size:7px}.ever-stats small{font-size:8px}
+ .ever-section{margin-top:43px}.ever-section-head{align-items:flex-start;flex-direction:column;gap:12px}.ever-section-head h2{font-size:32px}
+ .ever-faculty-grid{grid-template-columns:1fr;gap:10px}.ever-faculty-card{min-height:0;padding:18px}.ever-faculty-top{margin-bottom:13px}.ever-faculty-card .faculty-icon{width:36px;height:36px}.ever-faculty-card h3{font-size:18px}
+ .ever-learning{padding:22px 16px;margin-top:42px}.ever-feature{grid-template-columns:38px 1fr 18px;gap:10px;padding:25px 17px;margin-top:43px}.ever-feature h2{font-size:28px}.ever-feature-number{font-size:13px}
+ .grid-3,.grid-2,.detail-layout{grid-template-columns:1fr;gap:12px}.panel{padding:19px}.course-body{padding:19px}
+ .page-heading h1{font-size:36px}.page-heading p{font-size:11px}.course-detail{padding:21px}.lesson-content{padding:22px 18px}
+ .filter-row{display:grid;grid-template-columns:1fr}.search-input,.select-input{width:100%;min-width:0;min-height:46px;font-size:16px}
+ .tabs{overflow-x:auto;flex-wrap:nowrap}.tabs button{white-space:nowrap;flex:0 0 auto}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
