@@ -91,3 +91,7 @@ All additional preview features use browser-local storage. Custom course and ann
 ## License
 
 Private project owner-controlled use. Add a formal license before redistributing.
+
+
+### Premium interface refresh
+The stylesheet is versioned in `index.html` (`styles.css?v=20261222-premium`) so browsers and edge caches fetch the latest design instead of reusing an older cached stylesheet.
