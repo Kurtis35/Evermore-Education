@@ -1,0 +1,2 @@
+/* Public client configuration only. Supabase anon/publishable keys are designed for browser use; never put service-role keys here. */
+window.EVERMORE_CONFIG = { supabaseUrl: "", supabaseAnonKey: "" };
