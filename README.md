@@ -10,7 +10,14 @@ An independent, university-style learning platform. Evermore is **not an accredi
 - Eight-period sample daily timetable and weekly view.
 - Interactive multiple-choice knowledge checks with immediate feedback.
 - Assignment briefs and a local demonstration submission workflow.
+- Dedicated student dashboard with next-lesson guidance, progress summaries and learning goals.
 - Rule-based academic advising based on completed lessons and quiz attempts.
+- Five-question practice examinations with automatic scoring.
+- Consolidated grades and results view for lesson progress, quizzes and exams.
+- Curated open educational resources library.
+- Student profile editor and printable internal completion certificates.
+- Local preview administration workspace for adding/removing custom courses and managing announcements.
+- Five-day sample timetable with eight class periods per day.
 - Student account integration through Supabase Auth (requires configuration).
 - Browser-only preview mode when Supabase is not configured.
 - SQL schema with row-level security policies for private student records.
@@ -75,10 +82,10 @@ All additional preview features use browser-local storage. Custom course and ann
 
 - Preview-mode data is local to one browser and is not an account or secure database.
 - The initial schema provides secure data foundations, but full cloud persistence for every student action is not yet wired into this MVP.
-- The admin area is a setup/status view, not yet a complete content-management console.
+- The admin workspace can manage local preview courses and announcements only; it is not a secure institution-wide content-management console.
 - Written assignments are not yet graded by lecturers; the preview workflow only records a local draft/submission.
-- Examinations, certificates, file uploads, video hosting and lecturer scheduling are planned, not represented as complete.
-- Sample timetable sessions are illustrative, not live classes.
+- Practice examinations and printable internal certificates are available in preview mode. Proctored examinations, formal lecturer grading, file uploads, video hosting and live lecturer scheduling remain outstanding.
+- Sample timetable sessions are illustrative, not live classes. Weekly view displays all eight periods on each weekday.
 - Course starter content is original introductory material and learning prompts, not accredited curriculum.
 
 ## License
