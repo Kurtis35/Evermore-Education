@@ -289,3 +289,50 @@ drop policy if exists "published assignments readable" on public.assignments;
 create policy "published assignments or assigned staff readable"
 on public.assignments for select
 using (published or public.can_manage_course(course_id));
+
+-- Permit learners to update their own existing progress row (for idempotent
+-- upserts) without granting them access to another learner's record.
+create policy "enrolled students update own progress"
+on public.lesson_progress for update
+using (
+  student_id = auth.uid()
+  and exists (
+    select 1
+    from public.lessons l
+    join public.modules m on m.id = l.module_id
+    join public.enrollments e on e.course_id = m.course_id
+    where l.id = lesson_id and e.student_id = auth.uid()
+  )
+)
+with check (
+  student_id = auth.uid()
+  and exists (
+    select 1
+    from public.lessons l
+    join public.modules m on m.id = l.module_id
+    join public.enrollments e on e.course_id = m.course_id
+    where l.id = lesson_id and e.student_id = auth.uid()
+  )
+);
+
+-- Learners may revise their own work, but cannot set grades or lecturer feedback.
+create policy "students revise own ungraded submissions"
+on public.submissions for update
+using (
+  student_id = auth.uid()
+  and status in ('draft','submitted')
+  and grade is null
+)
+with check (
+  student_id = auth.uid()
+  and status in ('draft','submitted')
+  and grade is null
+  and feedback is null
+  and exists (
+    select 1
+    from public.assignments a
+    join public.enrollments e on e.course_id = a.course_id
+    where a.id = assignment_id
+      and e.student_id = auth.uid()
+  )
+);
