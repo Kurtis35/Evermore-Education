@@ -187,3 +187,73 @@ drop policy if exists "student certificates own" on public.certificates;
 create policy "students and admins read certificates"
 on public.certificates for select
 using (student_id = auth.uid() or public.is_admin());
+
+-- Students can only enrol in published courses; assigned lecturers see only
+-- enrolments for their courses.
+drop policy if exists "student reads own enrolments" on public.enrollments;
+create policy "students and assigned staff read enrolments"
+on public.enrollments for select
+using (
+  student_id = auth.uid()
+  or public.is_admin()
+  or public.can_manage_course(course_id)
+);
+
+drop policy if exists "student enrols self" on public.enrollments;
+create policy "students enrol in published courses"
+on public.enrollments for insert
+with check (
+  student_id = auth.uid()
+  and exists (
+    select 1 from public.courses c
+    where c.id = course_id and c.published = true
+  )
+);
+
+-- Progress and assessment writes must relate to a course the learner is
+-- actually enrolled in, rather than any arbitrary lesson or assignment.
+drop policy if exists "student records own progress" on public.lesson_progress;
+create policy "enrolled students record own progress"
+on public.lesson_progress for insert
+with check (
+  student_id = auth.uid()
+  and exists (
+    select 1
+    from public.lessons l
+    join public.modules m on m.id = l.module_id
+    join public.enrollments e on e.course_id = m.course_id
+    where l.id = lesson_id and e.student_id = auth.uid()
+  )
+);
+
+drop policy if exists "student submits own work" on public.submissions;
+create policy "enrolled students submit published assignments"
+on public.submissions for insert
+with check (
+  student_id = auth.uid()
+  and status in ('draft','submitted')
+  and grade is null
+  and feedback is null
+  and exists (
+    select 1
+    from public.assignments a
+    join public.enrollments e on e.course_id = a.course_id
+    where a.id = assignment_id
+      and a.published = true
+      and e.student_id = auth.uid()
+  )
+);
+
+drop policy if exists "student creates own quiz attempts" on public.quiz_attempts;
+create policy "enrolled students create quiz attempts"
+on public.quiz_attempts for insert
+with check (
+  student_id = auth.uid()
+  and exists (
+    select 1
+    from public.courses c
+    join public.enrollments e on e.course_id = c.id
+    where c.slug = course_slug and c.published = true
+      and e.student_id = auth.uid()
+  )
+);
