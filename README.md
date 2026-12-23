@@ -27,7 +27,7 @@ An independent, university-style learning platform. Evermore is **not an accredi
 
 **Preview mode:** If Supabase is not configured, the platform opens in preview mode. Learning progress, enrolments and assignment drafts are stored in that browser's local storage. This is useful for evaluating the experience but is not secure student account storage, does not sync between devices and must not be used for real student records.
 
-**Connected mode:** Configure Supabase using the steps below. Authentication uses Supabase Auth. Private academic records are protected by Row Level Security. The schema is a foundation; the MVP UI still uses local browser state for some learning interactions. Do not describe those interactions as cloud-synchronised until persistence adapters are connected and verified.
+**Connected mode:** Configure Supabase using the steps below. Authentication uses Supabase Auth. Private academic records are protected by Row Level Security. The schema and role-scoping migration are foundations; the MVP UI still uses local browser state for learning interactions. Do not describe those interactions as cloud-synchronised until persistence adapters are connected and verified.
 
 ## Run locally
 
@@ -44,11 +44,12 @@ Then open http://localhost:4173.
 1. Create a free Supabase project.
 2. In Project Settings → API, copy the Project URL and anon/publishable key.
 3. Put those two public values in `config.js` as `supabaseUrl` and `supabaseAnonKey`.
-4. Open SQL Editor and run `supabase/schema.sql`.
-5. In Authentication settings, configure the site URL and allowed redirect URLs for your deployed domain.
-6. Create your first user through the registration form. To grant administrator access, use the SQL editor while signed in as the project owner:
+4. Open SQL Editor and run `supabase/schema.sql` first.
+5. Then run `supabase/migrations/002_role_scoped_access.sql` to apply role-scoped lecturer permissions and tighter student-data policies.
+6. In Authentication settings, configure the site URL and allowed redirect URLs for your deployed domain.
+7. Create your first user through the registration form. To grant administrator access, use the SQL editor while signed in as the project owner:
    `update public.profiles set role = 'admin' where id = '<AUTH_USER_UUID>';`
-7. Keep email confirmation enabled for a public launch. Never use the service-role key in the browser.
+8. Keep email confirmation enabled for a public launch. Never use the service-role key in the browser.
 
 ## Deployment
 
@@ -95,3 +96,8 @@ Private project owner-controlled use. Add a formal license before redistributing
 
 ### Premium interface refresh
 The stylesheet is versioned in `index.html` (`styles.css?v=20261222-premium`) so browsers and edge caches fetch the latest design instead of reusing an older cached stylesheet.
+
+
+## Security migration
+
+The `supabase/migrations/002_role_scoped_access.sql` migration narrows lecturer access to explicitly assigned courses, restricts institutional publishing controls to administrators, and checks enrolment before student progress, quiz and assignment writes. Apply it after the base schema. The first administrator must be promoted manually by the project owner; lecturers should then be assigned to courses through the `course_staff` table by an administrator. Test policies with separate student, lecturer and administrator accounts before inviting learners.
