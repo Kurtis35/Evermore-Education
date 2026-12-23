@@ -336,3 +336,23 @@ with check (
       and e.student_id = auth.uid()
   )
 );
+
+-- Supabase's Data API exposure is opt-in for newly created public tables.
+-- Explicit grants expose only the required operations; RLS still controls rows.
+grant select on public.faculties, public.courses, public.modules, public.lessons,
+  public.assignments, public.timetable_sessions, public.announcements
+to anon, authenticated;
+
+grant select, insert, update on public.profiles to authenticated;
+grant select, insert on public.enrollments to authenticated;
+grant select, insert, update on public.lesson_progress to authenticated;
+grant select, insert, update on public.submissions to authenticated;
+grant select, insert on public.quiz_attempts to authenticated;
+grant select on public.certificates to authenticated;
+grant insert on public.certificates to authenticated;
+grant select, insert, update, delete on public.course_staff to authenticated;
+
+-- Privileged table operations remain protected by the RLS policies above.
+grant insert, update, delete on public.courses, public.modules, public.lessons,
+  public.assignments, public.timetable_sessions, public.announcements
+to authenticated;
