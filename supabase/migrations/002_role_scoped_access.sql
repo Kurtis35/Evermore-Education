@@ -140,3 +140,50 @@ with check (public.is_admin());
 
 -- Keep the original public.is_staff() helper for existing read policies.
 -- It is intentionally not used for privileged write access in this migration.
+
+-- Narrow staff access to learner records: administrators see institution-wide
+-- records; lecturers see progress only for their assigned course(s).
+drop policy if exists "profiles read own or staff" on public.profiles;
+create policy "profiles read own admin or assigned lecturer"
+on public.profiles for select
+using (
+  id = auth.uid()
+  or public.is_admin()
+  or exists (
+    select 1
+    from public.enrollments e
+    join public.course_staff cs on cs.course_id = e.course_id
+    where e.student_id = profiles.id
+      and cs.lecturer_id = auth.uid()
+  )
+);
+
+drop policy if exists "staff manages progress" on public.lesson_progress;
+create policy "assigned staff update course progress"
+on public.lesson_progress for update
+using (
+  exists (
+    select 1
+    from public.lessons l
+    join public.modules m on m.id = l.module_id
+    where l.id = lesson_id and public.can_manage_course(m.course_id)
+  )
+)
+with check (
+  exists (
+    select 1
+    from public.lessons l
+    join public.modules m on m.id = l.module_id
+    where l.id = lesson_id and public.can_manage_course(m.course_id)
+  )
+);
+
+drop policy if exists "student reads own quiz attempts" on public.quiz_attempts;
+create policy "students and admins read quiz attempts"
+on public.quiz_attempts for select
+using (student_id = auth.uid() or public.is_admin());
+
+drop policy if exists "student certificates own" on public.certificates;
+create policy "students and admins read certificates"
+on public.certificates for select
+using (student_id = auth.uid() or public.is_admin());
