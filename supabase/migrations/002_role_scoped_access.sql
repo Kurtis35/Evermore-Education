@@ -257,3 +257,35 @@ with check (
       and e.student_id = auth.uid()
   )
 );
+
+-- Staff visibility follows the same role scope as write access.
+drop policy if exists "published courses readable" on public.courses;
+create policy "published courses or assigned staff readable"
+on public.courses for select
+using (published or public.can_manage_course(id));
+
+drop policy if exists "published modules readable" on public.modules;
+create policy "published modules or assigned staff readable"
+on public.modules for select
+using (
+  exists (
+    select 1 from public.courses c
+    where c.id = course_id and (c.published or public.can_manage_course(c.id))
+  )
+);
+
+drop policy if exists "published lessons readable" on public.lessons;
+create policy "published lessons or assigned staff readable"
+on public.lessons for select
+using (
+  exists (
+    select 1 from public.modules m
+    join public.courses c on c.id = m.course_id
+    where m.id = module_id and (c.published or public.can_manage_course(c.id))
+  )
+);
+
+drop policy if exists "published assignments readable" on public.assignments;
+create policy "published assignments or assigned staff readable"
+on public.assignments for select
+using (published or public.can_manage_course(course_id));
