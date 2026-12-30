@@ -137,3 +137,30 @@ document.getElementById('menu-toggle').addEventListener('click',()=>{const sideb
 document.getElementById('sidebar-scrim')?.addEventListener('click',()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-scrim').classList.remove('active');document.getElementById('menu-toggle').setAttribute('aria-expanded','false')});
 window.addEventListener('hashchange',render);
 await setupAuth();if(!location.hash)location.hash='#home';render();
+
+
+/* Progressive page entrance motion. Content remains visible when motion is reduced
+   or IntersectionObserver is unavailable. */
+(function evermoreExperienceMotion(){
+  const main=document.getElementById('main');
+  if(!main || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('evermore-in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:.08,rootMargin:'0px 0px -35px 0px'});
+  const observeContent=()=>{
+    main.querySelectorAll('.page-heading,.academy-hero,.academy-welcome,.academy-metrics,.academy-section,.academy-study,.academy-manifesto,.panel,.course-card,.faculty-card,.study-card,.catalogue-intro,.course-hero,.dashboard-grid > *').forEach((el,index)=>{
+      if(el.dataset.evermoreMotion) return;
+      el.dataset.evermoreMotion='1';
+      el.classList.add('evermore-reveal');
+      el.style.setProperty('--reveal-delay',Math.min(index%4,3)*65+'ms');
+      observer.observe(el);
+    });
+  };
+  observeContent();
+  new MutationObserver(observeContent).observe(main,{childList:true,subtree:true});
+})();
