@@ -171,3 +171,33 @@ await setupAuth();if(!location.hash)location.hash='#home';render();
   observeContent();
   new MutationObserver(observeContent).observe(main,{childList:true,subtree:true});
 })();
+
+
+/* Forest Atlas spatial interaction: restrained pointer parallax for the 3D knowledge scene. */
+(function evermoreSpatialScene(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let activeScene=null, frame=0, pointerX=0, pointerY=0;
+  document.addEventListener('pointermove',event=>{
+    const hero=event.target.closest?.('.ever-landing-hero');
+    if(!hero || event.pointerType==='touch') return;
+    const scene=hero.querySelector('.ever-hero-orbit-scene');
+    if(!scene) return;
+    const rect=hero.getBoundingClientRect();
+    pointerX=((event.clientX-rect.left)/rect.width-.5)*2;
+    pointerY=((event.clientY-rect.top)/rect.height-.5)*2;
+    activeScene=scene;
+    if(frame) return;
+    frame=requestAnimationFrame(()=>{
+      if(activeScene){
+        activeScene.style.transform='translate3d('+(pointerX*7).toFixed(1)+'px,calc(-48% + '+(pointerY*7).toFixed(1)+'px),0) rotateX('+(-pointerY*2.4).toFixed(2)+'deg) rotateY('+(pointerX*3.2).toFixed(2)+'deg)';
+      }
+      frame=0;
+    });
+  },{passive:true});
+  document.addEventListener('pointerleave',event=>{
+    if(event.target?.closest?.('.ever-landing-hero')){
+      const scene=event.target.closest('.ever-landing-hero').querySelector('.ever-hero-orbit-scene');
+      if(scene){scene.style.transform='translateY(-48%)';}
+    }
+  },true);
+})();
