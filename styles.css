@@ -1042,7 +1042,7 @@ body{background:radial-gradient(ellipse at 72% 0%,rgba(160,125,71,.12),transpare
 .academy-study,.academy-start{padding-top:20px}
 .study-card,.ever-course-card{background:#101720;border:1px solid rgba(213,183,123,.16)}
 .study-card{padding:23px}
-.course-art{min-height:170px;background:linear-gradient(135deg,rgba(8,11,16,.08),rgba(8,11,16,.8)),url('https://images.unsplash.com/photo-1455390582262-044c unos?auto=format&fit=crop&w=900&q=80') center/cover}
+.course-art{min-height:170px;background:linear-gradient(135deg,rgba(8,11,16,.08),rgba(8,11,16,.8)),url('https://images.unsplash.com/photo-1455390582262-044c301b5f3b?auto=format&fit=crop&w=900&q=80') center/cover}
 .course-art-glyph{color:#e3c88f}
 .course-body{padding:22px}
 .course-body h3{font:500 21px 'Outfit',sans-serif}
